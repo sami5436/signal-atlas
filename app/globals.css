@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --ink:#10100e; --cream:#e9e5d9; --dust:#b7b1a3; --acid:#deff28; --rust:#a9462d; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--ink); font-family:'DM Sans', sans-serif; }
+.font-display { font-family:'Oswald', sans-serif; font-weight:500; }
+.font-serif { font-family:'Instrument Serif', Georgia, serif; }
+.font-mono { font-family:'DM Mono', monospace; }
+.bg-ink { background-color:var(--ink); }.bg-cream { background-color:var(--cream); }.bg-dust { background-color:var(--dust); }.bg-rust { background-color:var(--rust); }.bg-moon { background-color:#d7d2c3; }.text-cream { color:var(--cream); }.text-acid { color:var(--acid); }.text-dust { color:var(--dust); }.text-rust { color:var(--rust); }.border-acid { border-color:var(--acid); }
+.grain { position:fixed; inset:0; z-index:20; opacity:.11; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
+.moon { background:radial-gradient(circle at 28% 30%, #f1ecdc 0 4%, transparent 4.4%),radial-gradient(circle at 62% 62%, #aaa595 0 11%, transparent 11.5%),radial-gradient(circle at 40% 74%, #c3bdad 0 8%, transparent 8.5%),radial-gradient(circle at 54% 42%, #c0baaa 0 16%, transparent 16.5%),linear-gradient(120deg,#efebdd,#aaa595); box-shadow:inset -30px -16px 45px #77726466, 0 0 0 1px #e9e5d944; animation:float 8s ease-in-out infinite; }
+.moon-shadow { transform:translate(14px,20px); filter:blur(0); opacity:.3; }
+.moon-orbit { animation:spin 38s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes float { 50% { transform:translateY(-10px) rotate(2deg); } }
+.audio-bar-1 { animation:meter .55s ease-in-out infinite alternate; }
+.audio-bar-2 { animation:meter .4s ease-in-out infinite alternate-reverse; }
+.audio-bar-3 { animation:meter .7s ease-in-out infinite alternate; }
+@keyframes meter { from { height:3px; } to { height:16px; } }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration:.01ms !important; scroll-behavior:auto !important; } }
